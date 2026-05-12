@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+torch
+transformers>=5.5.0
+accelerate
+sentencepiece
+pydantic
+pillow
+requests
+soundfile
+numpy

@@ -1,0 +1,19 @@
+services:
+  gemma4:
+    build: .
+    image: gemma4-with-mtp
+    ports:
+      - "4000:4000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [gpu]
+    environment:
+      HF_HOME: /cache/huggingface
+      HF_TOKEN: ${HF_TOKEN}
+    volumes:
+      - hf-cache:/cache/huggingface
+
+volumes:
+  hf-cache:
